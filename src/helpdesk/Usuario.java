@@ -1,3 +1,5 @@
+package helpdesk;
+
 public class Usuario {
 
     private String nome;
