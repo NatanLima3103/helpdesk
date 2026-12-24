@@ -54,4 +54,14 @@ public class Demanda {
         responsavel = tecnico;
         status = Status.EM_ANDAMENTO;
     }
+
+    public void concluir(Usuario usuario) {
+        if (status != Status.EM_ANDAMENTO) {
+            throw new IllegalStateException("Só demanda em andamento pode ser concluída");
+        }
+        if (usuario != responsavel) {
+            throw new IllegalStateException("Só o responsável pode concluir");
+        }
+        status = Status.CONCLUIDA;
+    }
 }
