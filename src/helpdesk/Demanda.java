@@ -83,4 +83,24 @@ public class Demanda {
         this.motivoCancelamento = motivo;
         status = Status.CANCELADA;
     }
+
+    public void pausar(Usuario usuario) {
+        if (status != Status.EM_ANDAMENTO) {
+            throw new IllegalStateException("Só demanda em andamento pode ser pausada");
+        }
+        if (usuario != responsavel) {
+            throw new IllegalStateException("Só o responsável pode pausar");
+        }
+        status = Status.AGUARDANDO_USUARIO;
+    }
+
+    public void retomar(Usuario usuario) {
+        if (status != Status.AGUARDANDO_USUARIO) {
+            throw new IllegalStateException("Só demanda pausada pode ser retomada");
+        }
+        if (usuario != responsavel) {
+            throw new IllegalStateException("Só o responsável pode retomar");
+        }
+        status = Status.EM_ANDAMENTO;
+    }
 }
