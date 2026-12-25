@@ -9,27 +9,25 @@ public class Main {
         demanda.assumir(bruno);
 
         try {
-            demanda.retomar(bruno);
+            demanda.pausar(ana);
         } catch (IllegalStateException e) {
             System.out.println("Erro: " + e.getMessage());
         }
-
         demanda.pausar(bruno);
-        System.out.println("Pausou: " + demanda.getStatus());
-
-        try {
-            demanda.concluir(bruno);
-        } catch (IllegalStateException e) {
-            System.out.println("Erro: " + e.getMessage());
-        }
 
         try {
             demanda.retomar(ana);
         } catch (IllegalStateException e) {
             System.out.println("Erro: " + e.getMessage());
         }
-
         demanda.retomar(bruno);
-        System.out.println("Retomou: " + demanda.getStatus());
+
+        try {
+            demanda.concluir(ana);
+        } catch (IllegalStateException e) {
+            System.out.println("Erro: " + e.getMessage());
+        }
+        demanda.concluir(bruno);
+        System.out.println("Status final: " + demanda.getStatus());
     }
 }

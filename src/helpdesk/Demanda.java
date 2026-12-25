@@ -10,6 +10,12 @@ public class Demanda {
     private Usuario responsavel;
     private Status status;
 
+    private void exigirResponsavel(Usuario usuario, String acao) {
+        if (usuario != responsavel) {
+            throw new IllegalStateException("Só o responsável pode " + acao);
+        }
+    }
+
     public Demanda(String titulo,
                    String descricao,
                    Prioridade prioridade,
@@ -64,9 +70,7 @@ public class Demanda {
         if (status != Status.EM_ANDAMENTO) {
             throw new IllegalStateException("Só demanda em andamento pode ser concluída");
         }
-        if (usuario != responsavel) {
-            throw new IllegalStateException("Só o responsável pode concluir");
-        }
+        exigirResponsavel(usuario, "concluir");
         status = Status.CONCLUIDA;
     }
 
@@ -88,9 +92,7 @@ public class Demanda {
         if (status != Status.EM_ANDAMENTO) {
             throw new IllegalStateException("Só demanda em andamento pode ser pausada");
         }
-        if (usuario != responsavel) {
-            throw new IllegalStateException("Só o responsável pode pausar");
-        }
+        exigirResponsavel(usuario, "pausar");
         status = Status.AGUARDANDO_USUARIO;
     }
 
@@ -98,9 +100,7 @@ public class Demanda {
         if (status != Status.AGUARDANDO_USUARIO) {
             throw new IllegalStateException("Só demanda pausada pode ser retomada");
         }
-        if (usuario != responsavel) {
-            throw new IllegalStateException("Só o responsável pode retomar");
-        }
+        exigirResponsavel(usuario, "retomar");
         status = Status.EM_ANDAMENTO;
     }
 }
