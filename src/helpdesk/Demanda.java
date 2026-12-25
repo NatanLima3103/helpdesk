@@ -4,6 +4,7 @@ public class Demanda {
 
     private String titulo;
     private String descricao;
+    private String motivoCancelamento;
     private Prioridade prioridade;
     private Usuario solicitante;
     private Usuario responsavel;
@@ -26,6 +27,10 @@ public class Demanda {
 
     public String getDescricao() {
         return descricao;
+    }
+
+    public String getMotivoCancelamento() {
+        return motivoCancelamento;
     }
 
     public Usuario getSolicitante() {
@@ -63,5 +68,19 @@ public class Demanda {
             throw new IllegalStateException("Só o responsável pode concluir");
         }
         status = Status.CONCLUIDA;
+    }
+
+    public void cancelar(Usuario usuario, String motivo) {
+        if (status == Status.CONCLUIDA || status == Status.CANCELADA) {
+            throw new IllegalStateException("Demanda encerrada não pode ser cancelada");
+        }
+        if (usuario != solicitante) {
+            throw new IllegalStateException("Só o solicitante pode cancelar");
+        }
+        if (motivo == null || motivo.isBlank()) {
+            throw new IllegalStateException("Informe o motivo do cancelamento");
+        }
+        this.motivoCancelamento = motivo;
+        status = Status.CANCELADA;
     }
 }
