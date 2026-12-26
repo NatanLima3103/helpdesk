@@ -90,7 +90,7 @@ public class Demanda {
     }
 
     public void cancelar(Usuario usuario, String motivo) {
-        if (status == Status.CONCLUIDA || status == Status.CANCELADA) {
+        if (estaEncerrada()) {
             throw new IllegalStateException("Demanda encerrada não pode ser cancelada");
         }
         if (usuario != solicitante) {
@@ -121,5 +121,23 @@ public class Demanda {
 
     public LocalDateTime calcularVencimento(Expediente expediente) {
         return expediente.calcularPrazo(abertoEm, prioridade.getPrazoHoras());
+    }
+
+    public boolean estaEncerrada() {
+        if (status == Status.CONCLUIDA || status == Status.CANCELADA) {
+            return true;
+        }
+        return false;
+    }
+
+    public boolean estaAtrasada(Expediente expediente, LocalDateTime agora) {
+        if (estaEncerrada()) {
+            return false;
+        }
+        LocalDateTime vencimento = calcularVencimento(expediente);
+        if (agora.isAfter(vencimento)) {
+            return true;
+        }
+        return false;
     }
 }
