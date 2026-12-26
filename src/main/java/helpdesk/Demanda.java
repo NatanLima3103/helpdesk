@@ -1,5 +1,7 @@
 package helpdesk;
 
+import java.time.LocalDateTime;
+
 public class Demanda {
 
     private String titulo;
@@ -9,6 +11,7 @@ public class Demanda {
     private Usuario solicitante;
     private Usuario responsavel;
     private Status status;
+    private LocalDateTime abertoEm;
 
     private void exigirResponsavel(Usuario usuario, String acao) {
         if (usuario != responsavel) {
@@ -19,7 +22,8 @@ public class Demanda {
     public Demanda(String titulo,
                    String descricao,
                    Prioridade prioridade,
-                   Usuario solicitante) {
+                   Usuario solicitante,
+                   LocalDateTime abertoEm) {
         if (!solicitante.isAtivo()) {
             throw new IllegalStateException("Usuário inativo não pode abrir demanda");
         }
@@ -28,6 +32,7 @@ public class Demanda {
         this.solicitante = solicitante;
         this.prioridade = prioridade;
         this.status = Status.ABERTA;
+        this.abertoEm = abertoEm;
     }
 
     public String getTitulo() {
@@ -56,6 +61,10 @@ public class Demanda {
 
     public Status getStatus() {
         return status;
+    }
+
+    public LocalDateTime getAbertoEm() {
+        return abertoEm;
     }
 
     public void assumir(Usuario tecnico) {
@@ -108,5 +117,9 @@ public class Demanda {
         }
         exigirResponsavel(usuario, "retomar");
         status = Status.EM_ANDAMENTO;
+    }
+
+    public LocalDateTime calcularVencimento(Expediente expediente) {
+        return expediente.calcularPrazo(abertoEm, prioridade.getPrazoHoras());
     }
 }
