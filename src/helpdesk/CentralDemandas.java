@@ -22,4 +22,14 @@ public class CentralDemandas {
         }
         return encontradas;
     }
+
+    public List<Demanda> listarPorStatus(Usuario usuario, Status status) {
+        List<Demanda> filtradas = new ArrayList<>();
+        for (Demanda demanda : listarPara(usuario)) {
+            if (demanda.getStatus() == status) {
+                filtradas.add(demanda);
+            }
+        }
+        return filtradas;
+    }
 }

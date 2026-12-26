@@ -7,16 +7,20 @@ public class Main {
         Usuario davi = new Usuario("Davi", "davi@empresa.com", Perfil.SOLICITANTE);
         Usuario bruno = new Usuario("Bruno", "bruno@empresa.com", Perfil.TECNICO);
 
-        CentralDemandas central = new CentralDemandas();
-        central.registrar(new Demanda("Impressora parada", "Não imprime desde cedo", Prioridade.ALTA, ana));
-        central.registrar(new Demanda("Sem internet", "Wi-Fi caiu na sala 2", Prioridade.ALTA, davi));
-        central.registrar(new Demanda("Mouse com defeito", "Botão direito falha", Prioridade.BAIXA, ana));
+        Demanda impressora = new Demanda("Impressora parada", "Não imprime desde cedo", Prioridade.ALTA, ana);
+        Demanda internet = new Demanda("Sem internet", "Wi-Fi caiu na sala 2", Prioridade.ALTA, davi);
+        Demanda mouse = new Demanda("Mouse com defeito", "Botão direito falha", Prioridade.BAIXA, ana);
 
-        System.out.println("Ana vê " + central.listarPara(ana).size());
-        for (Demanda demanda : central.listarPara(ana)) {
-            System.out.println("- " + demanda.getTitulo());
-        }
-        System.out.println("Davi vê " + central.listarPara(davi).size());
-        System.out.println("Bruno vê " + central.listarPara(bruno).size());
+        CentralDemandas central = new CentralDemandas();
+        central.registrar(impressora);
+        central.registrar(internet);
+        central.registrar(mouse);
+
+        impressora.assumir(bruno);
+
+        System.out.println("Ana, abertas: " + central.listarPorStatus(ana, Status.ABERTA).size());
+        System.out.println("Bruno, abertas: " + central.listarPorStatus(bruno, Status.ABERTA).size());
+        System.out.println("Bruno, em andamento: " + central.listarPorStatus(bruno, Status.EM_ANDAMENTO).size());
+        System.out.println("Davi, em andamento: " + central.listarPorStatus(davi, Status.EM_ANDAMENTO).size());
     }
 }
