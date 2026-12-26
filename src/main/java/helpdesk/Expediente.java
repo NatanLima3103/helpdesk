@@ -25,4 +25,17 @@ public class Expediente {
         }
         return false;
     }
+
+    public LocalDateTime calcularPrazo(LocalDateTime inicio, int horas) {
+        LocalDateTime atual = inicio;
+        int minutosRestantes = horas * 60;
+
+        while(minutosRestantes > 0) {
+            if (estaAberto(atual)) {
+                minutosRestantes --;
+            }
+            atual = atual.plusMinutes(1);
+        }
+        return atual;
+    }
 }
