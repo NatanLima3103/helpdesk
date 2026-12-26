@@ -4,27 +4,12 @@ public class Main {
 
     public static void main() {
         Usuario ana = new Usuario("Ana", "ana@empresa.com", Perfil.SOLICITANTE);
-        Usuario bruno = new Usuario("Bruno", "bruno@empresa.com", Perfil.TECNICO);
-        Usuario carla = new Usuario("Carla", "carla@empresa.com", Perfil.TECNICO);
+        Demanda demanda = new Demanda("Impressora parada", "Não imprime desde cedo", Prioridade.ALTA, ana);
 
-        Demanda impressora = new Demanda("Impressora parada", "Não imprime desde cedo", Prioridade.ALTA, ana);
+        System.out.println(demanda.getTitulo() + ": " + demanda.getPrioridade().getPrazoHoras() + "h úteis");
 
-        ana.inativar();
-        carla.inativar();
-
-        try {
-            new Demanda("Mouse com defeito", "Botão direito falha", Prioridade.BAIXA, ana);
-        } catch (IllegalStateException e) {
-            System.out.println("Erro: " + e.getMessage());
+        for (Prioridade prioridade : Prioridade.values()) {
+            System.out.println(prioridade + " = " + prioridade.getPrazoHoras() + "h");
         }
-
-        try {
-            impressora.assumir(carla);
-        } catch (IllegalStateException e) {
-            System.out.println("Erro: " + e.getMessage());
-        }
-
-        impressora.assumir(bruno);
-        System.out.println(impressora.getStatus() + " | aberta por: " + impressora.getSolicitante().getNome());
     }
 }
