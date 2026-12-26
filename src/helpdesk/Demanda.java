@@ -20,6 +20,9 @@ public class Demanda {
                    String descricao,
                    Prioridade prioridade,
                    Usuario solicitante) {
+        if (!solicitante.isAtivo()) {
+            throw new IllegalStateException("Usuário inativo não pode abrir demanda");
+        }
         this.titulo = titulo;
         this.descricao = descricao;
         this.solicitante = solicitante;
@@ -58,6 +61,9 @@ public class Demanda {
     public void assumir(Usuario tecnico) {
         if (tecnico.getPerfil() != Perfil.TECNICO) {
             throw new IllegalStateException("Só técnico pode assumir demanda");
+        }
+        if (!tecnico.isAtivo()) {
+            throw new IllegalStateException("Usuário inativo não pode assumir demanda");
         }
         if (getStatus() != Status.ABERTA) {
             throw new IllegalStateException("Só demanda aberta pode ser assumida");
