@@ -3,6 +3,7 @@ package helpdesk;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -16,14 +17,38 @@ class ExpedienteTest {
     }
 
     @Test
-    void SabadoEhDiaUtil() {
+    void sabadoNaoEhDiaUtil() {
         Expediente expediente = new Expediente();
         assertFalse(expediente.ehDiaUtil(LocalDate.of(2026, 12, 26)));
     }
 
     @Test
-    void domingoNaoEhDia() {
+    void domingoNaoEhDiaUtil() {
         Expediente expediente = new Expediente();
         assertFalse(expediente.ehDiaUtil(LocalDate.of(2026, 12, 27)));
+    }
+
+    @Test
+    void segundaAsDezEstaAberto() {
+        Expediente expediente = new Expediente();
+        assertTrue(expediente.estaAberto(LocalDateTime.of(2026, 12, 28, 10, 0)));   // ano, mês, dia, hora, minuto
+    }
+
+    @Test
+    void segundaAsNoveEstaAberto() {
+        Expediente expediente = new Expediente();
+        assertTrue(expediente.estaAberto(LocalDateTime.of(2026, 12, 28, 9, 0)));
+    }
+
+    @Test
+    void segundaAsDezesseteEstaFechado() {
+        Expediente expediente = new Expediente();
+        assertFalse(expediente.estaAberto(LocalDateTime.of(2026, 12, 28, 17, 0)));
+    }
+
+    @Test
+    void sabadoAsDezEstaFechado() {
+        Expediente expediente = new Expediente();
+        assertFalse(expediente.estaAberto(LocalDateTime.of(2026, 12, 26, 10, 0)));
     }
 }
