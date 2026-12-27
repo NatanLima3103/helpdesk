@@ -143,6 +143,9 @@ public class Demanda {
         if (estaEncerrada()) {
             return false;
         }
+        if (status == Status.AGUARDANDO_USUARIO) {
+            agora = pausadoEm;
+        }
         LocalDateTime vencimento = calcularVencimento(expediente);
         if (agora.isAfter(vencimento)) {
             return true;
