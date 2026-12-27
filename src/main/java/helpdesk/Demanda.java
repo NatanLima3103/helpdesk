@@ -7,11 +7,13 @@ public class Demanda {
     private String titulo;
     private String descricao;
     private String motivoCancelamento;
+    private int minutosPausados;
     private Prioridade prioridade;
     private Usuario solicitante;
     private Usuario responsavel;
     private Status status;
     private LocalDateTime abertoEm;
+    private LocalDateTime pausadoEm;
 
     private void exigirResponsavel(Usuario usuario, String acao) {
         if (usuario != responsavel) {
@@ -63,6 +65,10 @@ public class Demanda {
         return status;
     }
 
+    public int getMinutosPausados() {
+        return minutosPausados;
+    }
+
     public LocalDateTime getAbertoEm() {
         return abertoEm;
     }
@@ -103,19 +109,21 @@ public class Demanda {
         status = Status.CANCELADA;
     }
 
-    public void pausar(Usuario usuario) {
+    public void pausar(Usuario usuario, LocalDateTime agora) {
         if (status != Status.EM_ANDAMENTO) {
             throw new IllegalStateException("Só demanda em andamento pode ser pausada");
         }
         exigirResponsavel(usuario, "pausar");
+        pausadoEm = agora;
         status = Status.AGUARDANDO_USUARIO;
     }
 
-    public void retomar(Usuario usuario) {
+    public void retomar(Usuario usuario, LocalDateTime agora, Expediente expediente) {
         if (status != Status.AGUARDANDO_USUARIO) {
             throw new IllegalStateException("Só demanda pausada pode ser retomada");
         }
         exigirResponsavel(usuario, "retomar");
+        minutosPausados += expediente.contarMinutosUteis(pausadoEm, agora);
         status = Status.EM_ANDAMENTO;
     }
 
