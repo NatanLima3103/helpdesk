@@ -38,4 +38,18 @@ public class Expediente {
         }
         return atual;
     }
+
+    public int contarMinutosUteis(LocalDateTime inicio, LocalDateTime fim) {
+        LocalDateTime atual = inicio;
+        int minutos = 0;
+
+        while (atual.isBefore(fim)) {
+            if (estaAberto(atual)) {
+                minutos++;
+            }
+            atual = atual.plusMinutes(1);
+        }
+
+        return minutos;
+    }
 }
