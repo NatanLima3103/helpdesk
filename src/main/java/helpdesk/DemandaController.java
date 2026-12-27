@@ -4,12 +4,14 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @RestController
 public class DemandaController {
 
     private CentralDemandas central = new CentralDemandas();
+    private Expediente expediente = new Expediente();
     private Usuario carlos = new Usuario("Carlos",
             "carlos@empresa.com",
             Perfil.TECNICO);
@@ -35,7 +37,18 @@ public class DemandaController {
     }
 
     @GetMapping("/demandas")
-    public List<Demanda> listar() {
-        return central.listarPara(carlos);
+    public List<DemandaResposta> listar() {
+        List<DemandaResposta> respostas = new ArrayList<>();
+        for (Demanda demanda : central.listarPara(carlos)) {
+            DemandaResposta resposta = new DemandaResposta(demanda.getTitulo(),
+                    demanda.getDescricao(),
+                    demanda.getPrioridade(),
+                    demanda.getStatus(),
+                    demanda.getSolicitante().getNome(),
+                    demanda.getAbertoEm(),
+                    demanda.calcularVencimento(expediente));
+            respostas.add(resposta);
+        }
+        return respostas;
     }
 }
