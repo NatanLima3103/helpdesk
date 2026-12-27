@@ -27,16 +27,7 @@ public class Expediente {
     }
 
     public LocalDateTime calcularPrazo(LocalDateTime inicio, int horas) {
-        LocalDateTime atual = inicio;
-        int minutosRestantes = horas * 60;
-
-        while(minutosRestantes > 0) {
-            if (estaAberto(atual)) {
-                minutosRestantes --;
-            }
-            atual = atual.plusMinutes(1);
-        }
-        return atual;
+        return somarMinutosUteis(inicio, horas * 60);
     }
 
     public int contarMinutosUteis(LocalDateTime inicio, LocalDateTime fim) {
@@ -51,5 +42,20 @@ public class Expediente {
         }
 
         return minutos;
+    }
+
+    public LocalDateTime somarMinutosUteis(LocalDateTime inicio, int minutos) {
+        LocalDateTime atual = inicio;
+
+        int minutosRestantes = minutos;
+
+        while(minutosRestantes > 0) {
+            if (estaAberto(atual)) {
+
+                minutosRestantes--;
+            }
+            atual = atual.plusMinutes(1);
+        }
+        return atual;
     }
 }

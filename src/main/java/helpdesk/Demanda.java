@@ -128,7 +128,8 @@ public class Demanda {
     }
 
     public LocalDateTime calcularVencimento(Expediente expediente) {
-        return expediente.calcularPrazo(abertoEm, prioridade.getPrazoHoras());
+        int minutos = prioridade.getPrazoHoras() * 60 + minutosPausados;
+        return expediente.somarMinutosUteis(abertoEm, minutos);
     }
 
     public boolean estaEncerrada() {
